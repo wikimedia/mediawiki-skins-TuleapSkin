@@ -23,7 +23,7 @@ class SkinTuleapSkinTest extends MediaWikiIntegrationTestCase {
 		$this->assertInstanceOf( SkinTuleapSkin::class, $tuleapSkin );
 	}
 
-	public function provideOptions() {
+	public static function provideOptions() {
 		return [
 			'options-null' => [
 				null

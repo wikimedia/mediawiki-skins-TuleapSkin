@@ -23,7 +23,7 @@ class TuleapTemplateTest extends MediaWikiIntegrationTestCase {
 		$this->assertInstanceOf( TuleapTemplate::class, $tuleapTemplate );
 	}
 
-	public function provideDirs() {
+	public static function provideDirs() {
 		return [
 			'dir-empty-string' => [
 				''

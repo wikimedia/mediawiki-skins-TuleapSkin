@@ -9,16 +9,14 @@ use TuleapSkin\TuleapSidebar;
 
 class TuleapSidebarTest extends MediaWikiIntegrationTestCase {
 
-	/** @var array */
-	private $emptyArrayValues = [
+	private const EMPTY_ARRAY_VALUES = [
 		'content' => [],
 		'config' => [],
 		'is_collapsed' => [],
 		'variant_name' => []
 	];
 
-	/** @var array */
-	private $correctDataValues = [
+	private const CORRECT_DATA_VALUES = [
 		'content' => "Styling content",
 		'variant_name' => 'blue',
 		'config' => 'test configuration',
@@ -98,69 +96,69 @@ class TuleapSidebarTest extends MediaWikiIntegrationTestCase {
 		return $connection;
 	}
 
-	public function provideStylesConnectionData() {
+	public static function provideStylesConnectionData() {
 		return [
 			'empty-data' => [
 				'data' => [],
 				''
 			],
 			'data-only-array' => [
-				'data' => $this->emptyArrayValues,
+				'data' => self::EMPTY_ARRAY_VALUES,
 				''
 			],
 			'data-with-correct-values' => [
-				'data' => $this->correctDataValues,
+				'data' => self::CORRECT_DATA_VALUES,
 				'Styling content'
 			]
 		];
 	}
 
-	public function provideConfigurationConnectionData() {
+	public static function provideConfigurationConnectionData() {
 		return [
 			'empty-data' => [
 				'data' => [],
 				''
 			],
 			'data-only-array' => [
-				'data' => $this->emptyArrayValues,
+				'data' => self::EMPTY_ARRAY_VALUES,
 				''
 			],
 			'data-with-correct-values' => [
-				'data' => $this->correctDataValues,
+				'data' => self::CORRECT_DATA_VALUES,
 				'test configuration'
 			]
 		];
 	}
 
-	public function provideCollapseConnectionData() {
+	public static function provideCollapseConnectionData() {
 		return [
 			'empty-data' => [
 				'data' => [],
 				false
 			],
 			'data-only-array' => [
-				'data' => $this->emptyArrayValues,
+				'data' => self::EMPTY_ARRAY_VALUES,
 				false
 			],
 			'data-with-correct-values' => [
-				'data' => $this->correctDataValues,
+				'data' => self::CORRECT_DATA_VALUES,
 				true
 			]
 		];
 	}
 
-	public function provideThemeConnectionData() {
+	public static function provideThemeConnectionData() {
 		return [
 			'empty-data' => [
 				'data' => [],
 				'orange'
 			],
 			'data-only-array' => [
-				'data' => $this->emptyArrayValues,
+				'data' => self::EMPTY_ARRAY_VALUES,
 				'orange'
 			],
 			'data-with-correct-values' => [
-				'data' => $this->correctDataValues,
+				'data' => self::CORRECT_DATA_VALUES,
 				'blue'
 			]
 		];
